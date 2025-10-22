@@ -4,8 +4,8 @@ set -e
 # Update system
 dnf update -y
 
-# Install nginx, certbot, and required tools
-dnf install -y nginx python3-certbot-nginx
+# Install nginx, certbot, fail2ban, and required tools
+dnf install -y nginx python3-certbot-nginx fail2ban
 
 # Create web root directory
 mkdir -p /var/www/html
@@ -67,4 +67,56 @@ if [ -n "${domain_name}" ]; then
     systemctl start certbot-renew.timer
 fi
 
-echo "Server setup complete. HTTPS enabled with auto-renewal."
+# Configure security headers for nginx
+cat > /etc/nginx/conf.d/security-headers.conf <<EOF
+# Security Headers
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-XSS-Protection "1; mode=block" always;
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+
+# Hide nginx version
+server_tokens off;
+EOF
+
+# Reload nginx to apply security headers
+systemctl reload nginx
+
+# Configure SSH hardening (ensure key-only authentication)
+sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
+sed -i 's/^#\?PermitEmptyPasswords.*/PermitEmptyPasswords no/' /etc/ssh/sshd_config
+systemctl restart sshd
+
+# Configure fail2ban
+cat > /etc/fail2ban/jail.local <<EOF
+[DEFAULT]
+# Ban hosts for 1 hour:
+bantime = 3600
+
+# A host is banned if it has generated "maxretry" during the last "findtime" seconds.
+findtime = 600
+maxretry = 5
+
+# Destination email address for ban notifications
+destemail = root@localhost
+sender = fail2ban@localhost
+
+# Email action (none, file, mail)
+action = %(action_)s
+
+[sshd]
+enabled = true
+port = ssh
+logpath = /var/log/secure
+maxretry = 3
+bantime = 3600
+findtime = 600
+EOF
+
+# Enable and start fail2ban
+systemctl enable fail2ban
+systemctl start fail2ban
+
+echo "Server setup complete. HTTPS enabled with auto-renewal and security hardening applied."

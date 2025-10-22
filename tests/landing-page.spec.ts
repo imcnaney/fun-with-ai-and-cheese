@@ -13,12 +13,12 @@ test.describe('Landing Page', () => {
 
   test.describe('Page Load and SEO', () => {
     test('should load the page successfully', async ({ page }) => {
-      await expect(page).toHaveTitle(/Deutsche Käserei/)
+      await expect(page).toHaveTitle(/German Cheese Shop/)
     })
 
     test('should have correct HTML lang attribute', async ({ page }) => {
       const html = page.locator('html')
-      await expect(html).toHaveAttribute('lang', 'de')
+      await expect(html).toHaveAttribute('lang', 'en')
     })
 
     test('should have viewport meta tag for mobile responsiveness', async ({ page }) => {
@@ -31,19 +31,19 @@ test.describe('Landing Page', () => {
     test('should display the main heading', async ({ page }) => {
       const heading = page.locator('.title-line')
       await expect(heading).toBeVisible()
-      await expect(heading).toHaveText('Deutsche Käserei')
+      await expect(heading).toHaveText('German Cheese Shop')
     })
 
     test('should display the subtitle', async ({ page }) => {
       const subtitle = page.locator('.title-subtitle')
       await expect(subtitle).toBeVisible()
-      await expect(subtitle).toHaveText('Tradition trifft Genuss')
+      await expect(subtitle).toHaveText('Tradition Meets Flavor')
     })
 
     test('should display hero description', async ({ page }) => {
       const description = page.locator('.hero-description')
       await expect(description).toBeVisible()
-      await expect(description).toContainText('Entdecken Sie die feinsten Käsesorten')
+      await expect(description).toContainText('Discover Germany')
     })
 
     test('should have two action buttons', async ({ page }) => {
@@ -52,12 +52,12 @@ test.describe('Landing Page', () => {
 
       await expect(exploreButton).toBeVisible()
       await expect(learnMoreButton).toBeVisible()
-      await expect(exploreButton).toHaveText('Käse entdecken')
-      await expect(learnMoreButton).toHaveText('Mehr erfahren')
+      await expect(exploreButton).toHaveText('Explore Cheeses')
+      await expect(learnMoreButton).toHaveText('Learn More')
     })
 
     test('should display cheese illustration', async ({ page }) => {
-      const illustration = page.locator('.cheese-illustration')
+      const illustration = page.locator('.cave-scene')
       await expect(illustration).toBeVisible()
     })
   })
@@ -66,7 +66,7 @@ test.describe('Landing Page', () => {
     test('should display features section title', async ({ page }) => {
       const title = page.locator('.features .section-title')
       await expect(title).toBeVisible()
-      await expect(title).toHaveText('Warum Deutsche Käserei?')
+      await expect(title).toHaveText('Why German Cheese Shop?')
     })
 
     test('should display all 4 feature cards', async ({ page }) => {
@@ -83,7 +83,7 @@ test.describe('Landing Page', () => {
       await expect(icon).toBeVisible()
       await expect(title).toBeVisible()
       await expect(description).toBeVisible()
-      await expect(title).toHaveText('100% Handgefertigt')
+      await expect(title).toHaveText('100% Handcrafted')
     })
 
     test('should have hover effects on feature cards', async ({ page }) => {
@@ -106,7 +106,7 @@ test.describe('Landing Page', () => {
     test('should display showcase section title', async ({ page }) => {
       const title = page.locator('.cheese-showcase .section-title')
       await expect(title).toBeVisible()
-      await expect(title).toHaveText('Unsere beliebtesten Sorten')
+      await expect(title).toHaveText('Our Most Popular Varieties')
     })
 
     test('should display all 3 cheese cards', async ({ page }) => {
@@ -121,8 +121,8 @@ test.describe('Landing Page', () => {
       const description = firstCheese.locator('.cheese-description')
       const tags = firstCheese.locator('.cheese-tag')
 
-      await expect(name).toHaveText('Allgäuer Emmentaler')
-      await expect(region).toHaveText('Bayern')
+      await expect(name).toHaveText('Allgäu Emmental')
+      await expect(region).toHaveText('Bavaria')
       await expect(description).toBeVisible()
       await expect(tags).toHaveCount(3)
     })
@@ -150,9 +150,9 @@ test.describe('Landing Page', () => {
       const button = page.locator('.cta-section .btn')
 
       await expect(title).toBeVisible()
-      await expect(title).toContainText('Bereit für authentischen')
-      await expect(description).toContainText('kostenlose Lieferung ab 50€')
-      await expect(button).toHaveText('Jetzt einkaufen')
+      await expect(title).toContainText('Ready for Authentic')
+      await expect(description).toContainText('free shipping on orders over €50')
+      await expect(button).toHaveText('Shop Now')
     })
 
     test('should have clickable CTA button', async ({ page }) => {
@@ -251,41 +251,36 @@ test.describe('Landing Page', () => {
   })
 
   test.describe('Visual Elements', () => {
-    test('should display cheese wheel animation', async ({ page }) => {
-      const cheeseWheel = page.locator('.cheese-wheel')
-      await expect(cheeseWheel).toBeVisible()
-
-      // Check that element has animation
-      const animation = await cheeseWheel.evaluate((el) => {
-        return window.getComputedStyle(el).animation
-      })
-
-      expect(animation).toContain('spin')
+    test('should display cave scene illustration', async ({ page }) => {
+      const caveScene = page.locator('.cave-scene')
+      await expect(caveScene).toBeVisible()
     })
 
-    test('should display cheese slice animation', async ({ page }) => {
-      const cheeseSlice = page.locator('.cheese-slice')
-      await expect(cheeseSlice).toBeVisible()
+    test('should display cheese protector animation', async ({ page }) => {
+      const cheeseProtector = page.locator('.cheese-protector')
+      await expect(cheeseProtector).toBeVisible()
 
-      const animation = await cheeseSlice.evaluate((el) => {
+      // Check that element has animation
+      const animation = await cheeseProtector.evaluate((el) => {
         return window.getComputedStyle(el).animation
       })
 
-      expect(animation).toContain('bounce')
+      expect(animation).toContain('dwarfIdle')
     })
   })
 
   test.describe('User Interactions', () => {
     test('should handle multiple button clicks', async ({ page }) => {
       const exploreButton = page.locator('.hero-actions .btn-primary')
-      const learnMoreButton = page.locator('.hero-actions .btn-secondary')
 
+      // Explore button doesn't navigate (TODO implementation)
+      // Test that it can be clicked multiple times without error
       await exploreButton.click()
-      await learnMoreButton.click()
+      await exploreButton.click()
+      await exploreButton.click()
 
-      // Buttons should remain functional after multiple clicks
+      // Button should remain functional after multiple clicks
       await expect(exploreButton).toBeEnabled()
-      await expect(learnMoreButton).toBeEnabled()
     })
 
     test('should highlight cheese cards on hover', async ({ page }) => {

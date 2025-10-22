@@ -9,7 +9,7 @@ import { test, expect } from '@playwright/test'
 
 test.describe('Cheese Facts Page', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/cheese-facts')
+    await page.goto('/facts')
   })
 
   test.describe('Page Load and SEO', () => {
@@ -444,7 +444,7 @@ test.describe('Cheese Facts Page', () => {
       await firstButton.click()
       await page.goBack()
 
-      await expect(page).toHaveURL('/cheese-facts')
+      await expect(page).toHaveURL('/facts')
     })
   })
 })
@@ -602,7 +602,7 @@ test.describe('Fact Detail Page', () => {
       const backButton = page.locator('.back-button')
       await backButton.click()
 
-      await expect(page).toHaveURL('/cheese-facts')
+      await expect(page).toHaveURL('/facts')
     })
 
     test('should navigate to related fact when card is clicked', async ({ page }) => {
@@ -702,7 +702,7 @@ test.describe('Fact Detail Page', () => {
       const button = page.locator('.not-found .btn')
       await button.click()
 
-      await expect(page).toHaveURL('/cheese-facts')
+      await expect(page).toHaveURL('/facts')
     })
   })
 
