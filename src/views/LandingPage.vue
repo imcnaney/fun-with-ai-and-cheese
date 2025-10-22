@@ -16,9 +16,31 @@
         </div>
       </div>
       <div class="hero-image">
-        <div class="cheese-illustration">
-          <div class="cheese-wheel"></div>
-          <div class="cheese-slice"></div>
+        <div class="cave-scene" role="img" aria-label="Cheese cave with guardian protector">
+          <!-- Cave entrance -->
+          <div class="cave-entrance">
+            <div class="cave-shadow"></div>
+          </div>
+
+          <!-- Cheese protector guardian -->
+          <div class="cheese-protector">
+            <div class="protector-helmet"></div>
+            <div class="protector-beard"></div>
+            <div class="protector-body"></div>
+            <div class="protector-shield">
+              <div class="shield-cheese-emblem"></div>
+            </div>
+            <div class="protector-axe">
+              <div class="axe-handle"></div>
+              <div class="axe-blade-left"></div>
+              <div class="axe-blade-right"></div>
+            </div>
+          </div>
+
+          <!-- Cave rocks and details -->
+          <div class="cave-rock cave-rock-1"></div>
+          <div class="cave-rock cave-rock-2"></div>
+          <div class="cave-rock cave-rock-3"></div>
         </div>
       </div>
     </header>
@@ -348,76 +370,386 @@ const handleShopNowClick = (): void => {
   z-index: 1;
 }
 
-.cheese-illustration {
+/* Cave Scene */
+.cave-scene {
   position: relative;
-  width: 400px;
-  height: 400px;
+  width: 450px;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.cheese-wheel {
+/* Cave Entrance */
+.cave-entrance {
   position: absolute;
-  width: 300px;
-  height: 300px;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-  border-radius: 50%;
-  top: 50px;
-  left: 50px;
-  animation: spin 30s linear infinite;
-  box-shadow: 0 20px 60px rgba(212, 165, 116, 0.4);
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, #2c1810 0%, #1a0f08 100%);
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    inset 0 20px 40px rgba(0, 0, 0, 0.8),
+    0 10px 30px rgba(0, 0, 0, 0.4);
+  z-index: 1;
 }
 
-.cheese-wheel::before {
+.cave-shadow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.6) 70%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+  border-radius: inherit;
+}
+
+/* Cave Rocks */
+.cave-rock {
+  position: absolute;
+  background: linear-gradient(135deg, #6b5d4f 0%, #4a3f35 100%);
+  border-radius: 40% 60% 60% 40%;
+  box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.cave-rock-1 {
+  width: 80px;
+  height: 70px;
+  top: 20%;
+  left: 10%;
+  transform: rotate(-15deg);
+}
+
+.cave-rock-2 {
+  width: 100px;
+  height: 85px;
+  top: 15%;
+  right: 8%;
+  transform: rotate(20deg);
+}
+
+.cave-rock-3 {
+  width: 90px;
+  height: 75px;
+  bottom: 15%;
+  left: 8%;
+  transform: rotate(10deg);
+}
+
+/* Cheese Protector - Dwarf Guardian */
+.cheese-protector {
+  position: absolute;
+  width: 160px;
+  height: 200px;
+  bottom: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  animation: dwarfIdle 5s ease-in-out infinite;
+}
+
+@keyframes dwarfIdle {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-3px);
+  }
+}
+
+/* Dwarf Helmet */
+.protector-helmet {
+  position: absolute;
+  width: 70px;
+  height: 55px;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #5a5a5a 0%, #3a3a3a 100%);
+  border-radius: 50% 50% 10% 10%;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  border: 2px solid #2a2a2a;
+}
+
+/* Nose guard on helmet */
+.protector-helmet::after {
   content: '';
   position: absolute;
-  width: 40px;
-  height: 40px;
-  background: rgba(255, 255, 255, 0.3);
+  width: 10px;
+  height: 35px;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #5a5a5a 0%, #3a3a3a 100%);
+  border-radius: 3px;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Helmet ridge */
+.protector-helmet::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 50px;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #6a6a6a 0%, #4a4a4a 100%);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Dwarf Beard */
+.protector-beard {
+  position: absolute;
+  width: 65px;
+  height: 75px;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #a0522d 0%, #8b4513 50%, #654321 100%);
+  border-radius: 0 0 50% 50% / 0 0 60% 60%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+/* Beard braids */
+.protector-beard::before,
+.protector-beard::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 35px;
+  bottom: -15px;
+  background: linear-gradient(180deg, #8b4513 0%, #654321 100%);
+  border-radius: 6px;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.protector-beard::before {
+  left: 8px;
+}
+
+.protector-beard::after {
+  right: 8px;
+}
+
+/* Stocky Dwarf Body */
+.protector-body {
+  position: absolute;
+  width: 90px;
+  height: 100px;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #6b5d4f 0%, #4a3f35 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+/* Armor breastplate */
+.protector-body::before {
+  content: '';
+  position: absolute;
+  width: 70px;
+  height: 75px;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #7a7a7a 0%, #4a4a4a 100%);
+  border-radius: 10px;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.5),
+    inset 0 2px 4px rgba(255, 255, 255, 0.1);
+  border: 2px solid #3a3a3a;
+}
+
+/* Belt */
+.protector-body::after {
+  content: '';
+  position: absolute;
+  width: 95px;
+  height: 12px;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #654321 0%, #4a3020 100%);
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Shield */
+.protector-shield {
+  position: absolute;
+  width: 65px;
+  height: 80px;
+  top: 60px;
+  left: -10px;
+  background: linear-gradient(135deg, #d4a574 0%, #c89b66 100%);
+  border-radius: 8px 8px 45% 45%;
+  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
+  border: 3px solid #8b7355;
+}
+
+.shield-cheese-emblem {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ffd700;
   border-radius: 50%;
+  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.shield-cheese-emblem::before,
+.shield-cheese-emblem::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #d4a574;
+  border-radius: 50%;
+}
+
+.shield-cheese-emblem::before {
   top: 30%;
   left: 25%;
 }
 
-.cheese-wheel::after {
+.shield-cheese-emblem::after {
+  top: 55%;
+  right: 25%;
+}
+
+/* Dwarf Battle Axe */
+.protector-axe {
+  position: absolute;
+  width: 100px;
+  height: 150px;
+  top: 20px;
+  right: -25px;
+  z-index: 4;
+}
+
+/* Axe Handle */
+.axe-handle {
+  position: absolute;
+  width: 10px;
+  height: 140px;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #654321 0%, #4a3020 50%, #3a2010 100%);
+  border-radius: 5px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Axe handle grip */
+.axe-handle::before {
   content: '';
   position: absolute;
-  width: 30px;
+  width: 12px;
   height: 30px;
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  top: 50%;
-  left: 60%;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #8b4513 0%, #654321 100%);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.cheese-slice {
+/* Axe handle pommel */
+.axe-handle::after {
+  content: '';
   position: absolute;
-  width: 0;
-  height: 0;
-  border-left: 150px solid transparent;
-  border-right: 150px solid transparent;
-  border-bottom: 200px solid var(--color-accent);
-  top: 0;
-  left: 0;
-  opacity: 0.8;
-  animation: bounce 3s ease-in-out infinite;
+  width: 16px;
+  height: 10px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #6a6a6a 0%, #3a3a3a 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+/* Axe Blade Left Side */
+.axe-blade-left {
+  position: absolute;
+  width: 50px;
+  height: 45px;
+  top: 0;
+  left: 8px;
+  background: linear-gradient(135deg, #a8a8a8 0%, #5a5a5a 50%, #3a3a3a 100%);
+  border-radius: 60% 0 0 20%;
+  box-shadow:
+    3px 3px 8px rgba(0, 0, 0, 0.5),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.3),
+    inset 2px 2px 4px rgba(255, 255, 255, 0.2);
+  transform: rotate(-10deg);
+  border: 2px solid #2a2a2a;
+}
+
+/* Blade edge highlight left */
+.axe-blade-left::before {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 3px;
+  top: 8px;
+  left: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
+}
+
+/* Axe Blade Right Side */
+.axe-blade-right {
+  position: absolute;
+  width: 50px;
+  height: 45px;
+  top: 0;
+  right: 8px;
+  background: linear-gradient(135deg, #3a3a3a 0%, #5a5a5a 50%, #a8a8a8 100%);
+  border-radius: 0 60% 20% 0;
+  box-shadow:
+    -3px 3px 8px rgba(0, 0, 0, 0.5),
+    inset 2px -2px 4px rgba(0, 0, 0, 0.3),
+    inset -2px 2px 4px rgba(255, 255, 255, 0.2);
+  transform: rotate(10deg);
+  border: 2px solid #2a2a2a;
+}
+
+/* Blade edge highlight right */
+.axe-blade-right::before {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 3px;
+  top: 8px;
+  right: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  border-radius: 50%;
 }
 
 /* Features Section */
@@ -594,14 +926,94 @@ const handleShopNowClick = (): void => {
     flex-direction: column;
   }
 
-  .cheese-illustration {
+  .cave-scene {
     width: 300px;
     height: 300px;
   }
 
-  .cheese-wheel {
-    width: 200px;
-    height: 200px;
+  .cave-entrance {
+    width: 220px;
+    height: 220px;
+  }
+
+  .cheese-protector {
+    width: 120px;
+    height: 150px;
+    bottom: 18%;
+  }
+
+  .protector-helmet {
+    width: 52px;
+    height: 42px;
+  }
+
+  .protector-beard {
+    width: 50px;
+    height: 58px;
+    top: 32px;
+  }
+
+  .protector-beard::before,
+  .protector-beard::after {
+    width: 9px;
+    height: 26px;
+    bottom: -12px;
+  }
+
+  .protector-body {
+    width: 68px;
+    height: 75px;
+    top: 42px;
+  }
+
+  .protector-body::before {
+    width: 52px;
+    height: 56px;
+  }
+
+  .protector-shield {
+    width: 48px;
+    height: 60px;
+    top: 48px;
+    left: -6px;
+  }
+
+  .shield-cheese-emblem {
+    width: 26px;
+    height: 26px;
+  }
+
+  .protector-axe {
+    width: 75px;
+    height: 110px;
+    top: 15px;
+    right: -18px;
+  }
+
+  .axe-handle {
+    width: 8px;
+    height: 100px;
+  }
+
+  .axe-blade-left,
+  .axe-blade-right {
+    width: 38px;
+    height: 34px;
+  }
+
+  .cave-rock-1 {
+    width: 60px;
+    height: 52px;
+  }
+
+  .cave-rock-2 {
+    width: 75px;
+    height: 64px;
+  }
+
+  .cave-rock-3 {
+    width: 68px;
+    height: 56px;
   }
 
   .section-title {

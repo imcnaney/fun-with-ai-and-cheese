@@ -1,0 +1,22 @@
+# AWS Configuration
+aws_region    = "us-east-1"
+instance_type = "t3.micro"
+
+# SSH Key Configuration
+# IMPORTANT: Create this key pair in AWS EC2 console first
+key_name = "your-key-pair-name"
+
+# Security Configuration
+# Replace YOUR_IP with your actual IP address (run: curl ifconfig.me)
+ssh_cidr_blocks = ["YOUR_IP/32"]
+
+# DNS Configuration (Route53)
+# Example: cheese.shintysix.com with automatic HTTPS via Let's Encrypt/Certbot
+domain_name = "shintysix.com"
+subdomain   = "cheese"
+
+# Note: HTTPS is automatically configured with Let's Encrypt when domain is provided
+# Certificate automatically renews every 90 days
+# To skip DNS and HTTPS, leave domain_name empty:
+# domain_name = ""
+# subdomain   = ""

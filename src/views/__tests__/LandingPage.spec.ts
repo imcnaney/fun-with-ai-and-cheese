@@ -115,16 +115,44 @@ describe('LandingPage', () => {
       expect(button.text()).toBe('Learn More')
     })
 
-    it('should display cheese illustration', async () => {
+    it('should display cave scene with dwarf cheese protector', async () => {
       const wrapper = mount(LandingPage, {
         global: {
           plugins: [router]
         }
       })
 
-      expect(wrapper.find('.cheese-illustration').exists()).toBe(true)
-      expect(wrapper.find('.cheese-wheel').exists()).toBe(true)
-      expect(wrapper.find('.cheese-slice').exists()).toBe(true)
+      // Check for cave scene container
+      expect(wrapper.find('.cave-scene').exists()).toBe(true)
+      expect(wrapper.find('.cave-scene').attributes('role')).toBe('img')
+      expect(wrapper.find('.cave-scene').attributes('aria-label')).toBe(
+        'Cheese cave with guardian protector'
+      )
+
+      // Check for cave entrance
+      expect(wrapper.find('.cave-entrance').exists()).toBe(true)
+      expect(wrapper.find('.cave-shadow').exists()).toBe(true)
+
+      // Check for dwarf cheese protector
+      expect(wrapper.find('.cheese-protector').exists()).toBe(true)
+      expect(wrapper.find('.protector-helmet').exists()).toBe(true)
+      expect(wrapper.find('.protector-beard').exists()).toBe(true)
+      expect(wrapper.find('.protector-body').exists()).toBe(true)
+
+      // Check for shield
+      expect(wrapper.find('.protector-shield').exists()).toBe(true)
+      expect(wrapper.find('.shield-cheese-emblem').exists()).toBe(true)
+
+      // Check for battle axe (replaced spear)
+      expect(wrapper.find('.protector-axe').exists()).toBe(true)
+      expect(wrapper.find('.axe-handle').exists()).toBe(true)
+      expect(wrapper.find('.axe-blade-left').exists()).toBe(true)
+      expect(wrapper.find('.axe-blade-right').exists()).toBe(true)
+
+      // Check for cave rocks
+      expect(wrapper.find('.cave-rock-1').exists()).toBe(true)
+      expect(wrapper.find('.cave-rock-2').exists()).toBe(true)
+      expect(wrapper.find('.cave-rock-3').exists()).toBe(true)
     })
   })
 

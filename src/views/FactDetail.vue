@@ -106,6 +106,7 @@ interface FactDetailData {
   categoryLabel: string
   sections: FactSection[]
   keyFacts?: KeyFact[]
+  citations?: string[]
 }
 
 const router = useRouter()
@@ -192,6 +193,7 @@ const navigateToFact = (id: number): void => {
   color: var(--color-dark);
   cursor: pointer;
   transition: all 0.3s ease;
+  z-index: 10;
 }
 
 .back-button:hover {

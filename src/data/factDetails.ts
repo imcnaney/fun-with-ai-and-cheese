@@ -96,13 +96,14 @@ export const factDetailsData: FactDetailData[] = [
         id: 2,
         title: 'The Most Popular Cheese Types',
         paragraphs: [
-          'Mozzarella has become the most popular cheese worldwide thanks to the incredible popularity of pizza. Mozzarella surpassed cheddar as America\'s most popular cheese and continues to dominate global consumption.',
-          'Gouda is one of the most popular and produced cheeses worldwide, with the Netherlands producing over 600 million kilos annually. In the Netherlands, over half of all cheese production is devoted to Gouda, making it the country\'s most popular cheese.'
+          "Mozzarella has become the most popular cheese worldwide thanks to the incredible popularity of pizza. Mozzarella surpassed cheddar as America's most popular cheese and continues to dominate global consumption.",
+          "Gouda is one of the most popular and produced cheeses worldwide, with the Netherlands producing over 600 million kilos annually. In the Netherlands, over half of all cheese production is devoted to Gouda, making it the country's most popular cheese."
         ]
       },
       {
         id: 3,
         title: 'Top 6 Cheese Types',
+        paragraphs: [],
         points: [
           'Cheddar – A classic English cheese',
           'Mozzarella – The pizza favorite',
