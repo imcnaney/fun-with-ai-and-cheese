@@ -60,6 +60,15 @@ test.describe('Landing Page', () => {
       const illustration = page.locator('.cave-scene')
       await expect(illustration).toBeVisible()
     })
+
+    test('should display welcome buffet table', async ({ page }) => {
+      const buffetTable = page.locator('.buffet-table')
+      await expect(buffetTable).toBeVisible()
+      await expect(buffetTable).toHaveAttribute(
+        'aria-label',
+        'Welcome buffet with cheese and refreshments'
+      )
+    })
   })
 
   test.describe('Features Section', () => {

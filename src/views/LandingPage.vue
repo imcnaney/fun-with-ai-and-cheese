@@ -16,31 +16,61 @@
         </div>
       </div>
       <div class="hero-image">
-        <div class="cave-scene" role="img" aria-label="Cheese cave with guardian protector">
+        <div class="cave-scene" role="img" aria-label="Cheese cave with friendly welcoming guardian">
           <!-- Cave entrance -->
           <div class="cave-entrance">
             <div class="cave-shadow"></div>
           </div>
 
-          <!-- Cheese protector guardian -->
+          <!-- Cheese protector guardian (Mario-style!) -->
           <div class="cheese-protector">
-            <div class="protector-helmet"></div>
-            <div class="protector-beard"></div>
-            <div class="protector-body"></div>
-            <div class="protector-shield">
-              <div class="shield-cheese-emblem"></div>
+            <div class="mario-cap">
+              <div class="cap-m-logo">M</div>
             </div>
-            <div class="protector-axe">
-              <div class="axe-handle"></div>
-              <div class="axe-blade-left"></div>
-              <div class="axe-blade-right"></div>
+            <div class="protector-face">
+              <div class="protector-eye protector-eye-left"></div>
+              <div class="protector-eye protector-eye-right"></div>
+              <div class="protector-nose"></div>
+              <div class="protector-smile"></div>
             </div>
+            <div class="mario-mustache"></div>
+            <div class="mario-body">
+              <div class="mario-overalls"></div>
+              <div class="mario-shirt"></div>
+              <div class="overall-straps"></div>
+              <div class="overall-button overall-button-left"></div>
+              <div class="overall-button overall-button-right"></div>
+            </div>
+            <div class="mario-glove mario-glove-left"></div>
+            <div class="mario-glove mario-glove-right"></div>
           </div>
 
           <!-- Cave rocks and details -->
           <div class="cave-rock cave-rock-1"></div>
           <div class="cave-rock cave-rock-2"></div>
           <div class="cave-rock cave-rock-3"></div>
+
+          <!-- Welcome Buffet Table -->
+          <div class="buffet-table" role="img" aria-label="Welcome buffet with cheese and refreshments">
+            <!-- Table surface -->
+            <div class="table-surface">
+              <div class="table-cloth"></div>
+            </div>
+            <!-- Table legs -->
+            <div class="table-leg table-leg-left"></div>
+            <div class="table-leg table-leg-right"></div>
+
+            <!-- Cheese platters and items -->
+            <div class="buffet-item cheese-platter-1">
+              <div class="cheese-wheel">🧀</div>
+            </div>
+            <div class="buffet-item cheese-platter-2">
+              <div class="cheese-wedge">🧀</div>
+            </div>
+            <div class="buffet-item wine-bottle">🍷</div>
+            <div class="buffet-item bread-basket">🥖</div>
+            <div class="buffet-item fruit-bowl">🍇</div>
+          </div>
         </div>
       </div>
     </header>
@@ -459,297 +489,496 @@ const handleShopNowClick = (): void => {
   100% {
     transform: translateX(-50%) translateY(0);
   }
-  50% {
-    transform: translateX(-50%) translateY(-3px);
+  25% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+  75% {
+    transform: translateX(-50%) translateY(-2px);
   }
 }
 
-/* Dwarf Helmet */
-.protector-helmet {
+/* Mario Red Cap */
+.mario-cap {
   position: absolute;
-  width: 70px;
+  width: 75px;
+  height: 45px;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+  border-radius: 50% 50% 20% 20%;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 100, 100, 0.3);
+  border: 2px solid #aa0000;
+  z-index: 3;
+}
+
+/* Cap brim */
+.mario-cap::before {
+  content: '';
+  position: absolute;
+  width: 80px;
+  height: 15px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #cc0000 0%, #990000 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* M Logo on cap */
+.cap-m-logo {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  font-weight: bold;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Dwarf Face */
+.protector-face {
+  position: absolute;
+  width: 60px;
+  height: 50px;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #f5d6ba 0%, #e8c4a0 100%);
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Happy Eyes */
+.protector-eye {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: 15px;
+  background: #2c1810;
+  border-radius: 50%;
+  animation: eyeSparkle 3s ease-in-out infinite;
+}
+
+.protector-eye-left {
+  left: 14px;
+}
+
+.protector-eye-right {
+  right: 14px;
+}
+
+/* Eye sparkle animation */
+@keyframes eyeSparkle {
+  0%,
+  100% {
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+  }
+}
+
+/* Happy smile with eye crinkles */
+.protector-eye::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 6px;
+  top: -3px;
+  left: -2px;
+  border-top: 2px solid #2c1810;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+/* Mario's big nose */
+.protector-nose {
+  position: absolute;
+  width: 18px;
+  height: 22px;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #f5c6a0 0%, #e8b490 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Big welcoming smile */
+.protector-smile {
+  position: absolute;
+  width: 28px;
+  height: 12px;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px solid #654321;
+  border-top: none;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Rosy cheeks */
+.protector-face::before,
+.protector-face::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 8px;
+  top: 22px;
+  background: radial-gradient(circle, rgba(255, 150, 150, 0.5) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.protector-face::before {
+  left: 3px;
+}
+
+.protector-face::after {
+  right: 3px;
+}
+
+/* Mario's Iconic Mustache */
+.mario-mustache {
+  position: absolute;
+  width: 50px;
+  height: 16px;
+  top: 65px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #2c1810 0%, #1a0f08 100%);
+  border-radius: 50% 50% 70% 70% / 50% 50% 80% 80%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+}
+
+/* Mustache left wing */
+.mario-mustache::before {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 18px;
+  bottom: 2px;
+  left: -8px;
+  background: linear-gradient(135deg, #2c1810 0%, #1a0f08 100%);
+  border-radius: 70% 30% 60% 40% / 50% 50% 50% 50%;
+  box-shadow: -1px 2px 3px rgba(0, 0, 0, 0.4);
+  transform: rotate(-8deg);
+}
+
+/* Mustache right wing */
+.mario-mustache::after {
+  content: '';
+  position: absolute;
+  width: 28px;
+  height: 18px;
+  bottom: 2px;
+  right: -8px;
+  background: linear-gradient(135deg, #2c1810 0%, #1a0f08 100%);
+  border-radius: 30% 70% 40% 60% / 50% 50% 50% 50%;
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.4);
+  transform: rotate(8deg);
+}
+
+/* Mario Body Container */
+.mario-body {
+  position: absolute;
+  width: 90px;
+  height: 100px;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+/* Red Shirt */
+.mario-shirt {
+  position: absolute;
+  width: 85px;
   height: 55px;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #5a5a5a 0%, #3a3a3a 100%);
-  border-radius: 50% 50% 10% 10%;
-  box-shadow:
-    0 3px 6px rgba(0, 0, 0, 0.5),
-    inset 0 2px 4px rgba(255, 255, 255, 0.1);
-  border: 2px solid #2a2a2a;
+  background: linear-gradient(135deg, #e60000 0%, #c00000 100%);
+  border-radius: 12px 12px 8px 8px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  border: 2px solid #b00000;
 }
 
-/* Nose guard on helmet */
-.protector-helmet::after {
+/* Shirt sleeves */
+.mario-shirt::before,
+.mario-shirt::after {
   content: '';
   position: absolute;
-  width: 10px;
+  width: 22px;
   height: 35px;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #5a5a5a 0%, #3a3a3a 100%);
-  border-radius: 3px;
-  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
-}
-
-/* Helmet ridge */
-.protector-helmet::before {
-  content: '';
-  position: absolute;
-  width: 12px;
-  height: 50px;
-  top: -5px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #6a6a6a 0%, #4a4a4a 100%);
-  border-radius: 6px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-/* Dwarf Beard */
-.protector-beard {
-  position: absolute;
-  width: 65px;
-  height: 75px;
-  top: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #a0522d 0%, #8b4513 50%, #654321 100%);
-  border-radius: 0 0 50% 50% / 0 0 60% 60%;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-  z-index: 1;
-}
-
-/* Beard braids */
-.protector-beard::before,
-.protector-beard::after {
-  content: '';
-  position: absolute;
-  width: 12px;
-  height: 35px;
-  bottom: -15px;
-  background: linear-gradient(180deg, #8b4513 0%, #654321 100%);
-  border-radius: 6px;
-  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.4);
-}
-
-.protector-beard::before {
-  left: 8px;
-}
-
-.protector-beard::after {
-  right: 8px;
-}
-
-/* Stocky Dwarf Body */
-.protector-body {
-  position: absolute;
-  width: 90px;
-  height: 100px;
-  top: 55px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(135deg, #6b5d4f 0%, #4a3f35 100%);
-  border-radius: 12px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-  z-index: 2;
-}
-
-/* Armor breastplate */
-.protector-body::before {
-  content: '';
-  position: absolute;
-  width: 70px;
-  height: 75px;
   top: 8px;
+  background: linear-gradient(135deg, #e60000 0%, #c00000 100%);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  border: 2px solid #b00000;
+}
+
+.mario-shirt::before {
+  left: -12px;
+  transform: rotate(-5deg);
+}
+
+.mario-shirt::after {
+  right: -12px;
+  transform: rotate(5deg);
+}
+
+/* Blue Denim Overalls */
+.mario-overalls {
+  position: absolute;
+  width: 80px;
+  height: 60px;
+  top: 35px;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #7a7a7a 0%, #4a4a4a 100%);
-  border-radius: 10px;
-  box-shadow:
-    0 3px 6px rgba(0, 0, 0, 0.5),
-    inset 0 2px 4px rgba(255, 255, 255, 0.1);
-  border: 2px solid #3a3a3a;
+  background: linear-gradient(135deg, #2b5fd6 0%, #1e4db8 100%);
+  border-radius: 8px 8px 12px 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  border: 2px solid #1a3d8f;
+  z-index: 3;
 }
 
-/* Belt */
-.protector-body::after {
+/* Overall pockets */
+.mario-overalls::before {
   content: '';
   position: absolute;
-  width: 95px;
-  height: 12px;
-  bottom: 15px;
+  width: 30px;
+  height: 20px;
+  top: 25px;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #654321 0%, #4a3020 100%);
-  border-radius: 3px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #2555c0 0%, #1a3d8f 100%);
+  border-radius: 4px 4px 8px 8px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+  border: 1px solid #1a3d8f;
 }
 
-/* Shield */
-.protector-shield {
+/* Overall Suspender Straps */
+.overall-straps {
   position: absolute;
-  width: 65px;
-  height: 80px;
-  top: 60px;
-  left: -10px;
-  background: linear-gradient(135deg, #d4a574 0%, #c89b66 100%);
-  border-radius: 8px 8px 45% 45%;
-  box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.4);
-  border: 3px solid #8b7355;
-}
-
-.shield-cheese-emblem {
-  position: absolute;
-  width: 35px;
-  height: 35px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: #ffd700;
-  border-radius: 50%;
-  box-shadow: inset 2px 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-.shield-cheese-emblem::before,
-.shield-cheese-emblem::after {
-  content: '';
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  background: #d4a574;
-  border-radius: 50%;
-}
-
-.shield-cheese-emblem::before {
-  top: 30%;
-  left: 25%;
-}
-
-.shield-cheese-emblem::after {
-  top: 55%;
-  right: 25%;
-}
-
-/* Dwarf Battle Axe */
-.protector-axe {
-  position: absolute;
-  width: 100px;
-  height: 150px;
-  top: 20px;
-  right: -25px;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
   z-index: 4;
 }
 
-/* Axe Handle */
-.axe-handle {
-  position: absolute;
-  width: 10px;
-  height: 140px;
-  top: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #654321 0%, #4a3020 50%, #3a2010 100%);
-  border-radius: 5px;
-  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
-}
-
-/* Axe handle grip */
-.axe-handle::before {
+.overall-straps::before,
+.overall-straps::after {
   content: '';
   position: absolute;
   width: 12px;
-  height: 30px;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, #8b4513 0%, #654321 100%);
+  height: 65px;
+  top: -10px;
+  background: linear-gradient(135deg, #2b5fd6 0%, #1e4db8 100%);
   border-radius: 6px;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  border: 2px solid #1a3d8f;
 }
 
-/* Axe handle pommel */
-.axe-handle::after {
+.overall-straps::before {
+  left: 15px;
+  transform: rotate(-5deg);
+}
+
+.overall-straps::after {
+  right: 15px;
+  transform: rotate(5deg);
+}
+
+/* Overall Yellow Buttons on Straps */
+.overall-button {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: 15px;
+  background: radial-gradient(circle, #ffcc00 0%, #d4a500 100%);
+  border-radius: 50%;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  border: 2px solid #b38700;
+  z-index: 5;
+}
+
+.overall-button-left {
+  left: 20px;
+}
+
+.overall-button-right {
+  right: 20px;
+}
+
+/* Mario's White Gloves */
+.mario-glove {
+  position: absolute;
+  width: 28px;
+  height: 32px;
+  top: 90px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  border: 2px solid #e0e0e0;
+  z-index: 3;
+}
+
+.mario-glove-left {
+  left: -8px;
+  transform: rotate(-10deg);
+}
+
+.mario-glove-right {
+  right: -8px;
+  transform: rotate(10deg);
+}
+
+/* Glove thumb */
+.mario-glove::before {
   content: '';
   position: absolute;
-  width: 16px;
-  height: 10px;
-  bottom: 0;
+  width: 12px;
+  height: 16px;
+  top: 8px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  border: 2px solid #e0e0e0;
+}
+
+.mario-glove-left::before {
+  left: -6px;
+  transform: rotate(-20deg);
+}
+
+.mario-glove-right::before {
+  right: -6px;
+  transform: rotate(20deg);
+}
+
+/* Welcome Buffet Table */
+.buffet-table {
+  position: absolute;
+  bottom: 5%;
+  right: 12%;
+  width: 180px;
+  height: 120px;
+  z-index: 2;
+}
+
+/* Table Surface */
+.table-surface {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(135deg, #8b7355 0%, #6b5d4f 100%);
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Table Cloth */
+.table-cloth {
+  position: absolute;
+  top: -6px;
   left: 50%;
   transform: translateX(-50%);
-  background: linear-gradient(135deg, #6a6a6a 0%, #3a3a3a 100%);
-  border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-/* Axe Blade Left Side */
-.axe-blade-left {
-  position: absolute;
-  width: 50px;
-  height: 45px;
-  top: 0;
-  left: 8px;
-  background: linear-gradient(135deg, #a8a8a8 0%, #5a5a5a 50%, #3a3a3a 100%);
-  border-radius: 60% 0 0 20%;
+  width: 110%;
+  height: 18px;
+  background: linear-gradient(135deg, #f5f5dc 0%, #e8e8d0 100%);
+  border-radius: 8px 8px 0 0;
   box-shadow:
-    3px 3px 8px rgba(0, 0, 0, 0.5),
-    inset -2px -2px 4px rgba(0, 0, 0, 0.3),
-    inset 2px 2px 4px rgba(255, 255, 255, 0.2);
-  transform: rotate(-10deg);
-  border: 2px solid #2a2a2a;
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
 }
 
-/* Blade edge highlight left */
-.axe-blade-left::before {
-  content: '';
+/* Table Legs */
+.table-leg {
   position: absolute;
-  width: 40px;
-  height: 3px;
-  top: 8px;
-  left: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.5) 50%,
-    transparent 100%
-  );
-  border-radius: 50%;
+  bottom: 0;
+  width: 10px;
+  height: 50px;
+  background: linear-gradient(180deg, #8b7355 0%, #6b5d4f 100%);
+  border-radius: 2px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-/* Axe Blade Right Side */
-.axe-blade-right {
-  position: absolute;
-  width: 50px;
-  height: 45px;
-  top: 0;
-  right: 8px;
-  background: linear-gradient(135deg, #3a3a3a 0%, #5a5a5a 50%, #a8a8a8 100%);
-  border-radius: 0 60% 20% 0;
-  box-shadow:
-    -3px 3px 8px rgba(0, 0, 0, 0.5),
-    inset 2px -2px 4px rgba(0, 0, 0, 0.3),
-    inset -2px 2px 4px rgba(255, 255, 255, 0.2);
-  transform: rotate(10deg);
-  border: 2px solid #2a2a2a;
+.table-leg-left {
+  left: 15%;
 }
 
-/* Blade edge highlight right */
-.axe-blade-right::before {
-  content: '';
+.table-leg-right {
+  right: 15%;
+}
+
+/* Buffet Items */
+.buffet-item {
   position: absolute;
-  width: 40px;
-  height: 3px;
-  top: 8px;
-  right: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.5) 50%,
-    transparent 100%
-  );
-  border-radius: 50%;
+  bottom: 62px;
+  font-size: 2rem;
+  animation: buffetItemFloat 3s ease-in-out infinite;
+}
+
+@keyframes buffetItemFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.05);
+  }
+}
+
+/* Cheese Platters */
+.cheese-platter-1 {
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.cheese-platter-2 {
+  left: 35%;
+  animation-delay: 0.5s;
+}
+
+.cheese-wheel,
+.cheese-wedge {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Wine Bottle */
+.wine-bottle {
+  right: 30%;
+  animation-delay: 1s;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Bread Basket */
+.bread-basket {
+  right: 10%;
+  animation-delay: 1.5s;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Fruit Bowl */
+.fruit-bowl {
+  left: 60%;
+  animation-delay: 2s;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  font-size: 1.5rem;
+  bottom: 64px;
 }
 
 /* Features Section */
@@ -942,63 +1171,94 @@ const handleShopNowClick = (): void => {
     bottom: 18%;
   }
 
-  .protector-helmet {
-    width: 52px;
-    height: 42px;
+  .mario-cap {
+    width: 56px;
+    height: 34px;
+    top: -4px;
   }
 
-  .protector-beard {
-    width: 50px;
-    height: 58px;
-    top: 32px;
+  .mario-cap::before {
+    width: 60px;
+    height: 11px;
   }
 
-  .protector-beard::before,
-  .protector-beard::after {
-    width: 9px;
-    height: 26px;
-    bottom: -12px;
+  .cap-m-logo {
+    font-size: 18px;
+    top: 8px;
   }
 
-  .protector-body {
+  .protector-face {
+    width: 45px;
+    height: 38px;
+    top: 22px;
+  }
+
+  .protector-nose {
+    width: 14px;
+    height: 17px;
+  }
+
+  .mario-mustache {
+    width: 38px;
+    height: 12px;
+    top: 49px;
+  }
+
+  .mario-mustache::before,
+  .mario-mustache::after {
+    width: 21px;
+    height: 14px;
+  }
+
+  .mario-body {
     width: 68px;
     height: 75px;
-    top: 42px;
+    top: 52px;
   }
 
-  .protector-body::before {
-    width: 52px;
-    height: 56px;
+  .mario-shirt {
+    width: 64px;
+    height: 41px;
   }
 
-  .protector-shield {
-    width: 48px;
-    height: 60px;
-    top: 48px;
-    left: -6px;
-  }
-
-  .shield-cheese-emblem {
-    width: 26px;
+  .mario-shirt::before,
+  .mario-shirt::after {
+    width: 17px;
     height: 26px;
   }
 
-  .protector-axe {
-    width: 75px;
-    height: 110px;
-    top: 15px;
-    right: -18px;
+  .mario-overalls {
+    width: 60px;
+    height: 45px;
   }
 
-  .axe-handle {
-    width: 8px;
-    height: 100px;
+  .mario-overalls::before {
+    width: 22px;
+    height: 15px;
   }
 
-  .axe-blade-left,
-  .axe-blade-right {
-    width: 38px;
-    height: 34px;
+  .overall-straps::before,
+  .overall-straps::after {
+    width: 9px;
+    height: 49px;
+    top: -8px;
+  }
+
+  .overall-button {
+    width: 7px;
+    height: 7px;
+    top: 11px;
+  }
+
+  .mario-glove {
+    width: 21px;
+    height: 24px;
+    top: 68px;
+  }
+
+  .mario-glove::before {
+    width: 9px;
+    height: 12px;
   }
 
   .cave-rock-1 {
@@ -1014,6 +1274,37 @@ const handleShopNowClick = (): void => {
   .cave-rock-3 {
     width: 68px;
     height: 56px;
+  }
+
+  .buffet-table {
+    width: 120px;
+    height: 80px;
+    bottom: 8%;
+    right: 8%;
+  }
+
+  .table-surface {
+    bottom: 35px;
+    height: 8px;
+  }
+
+  .table-cloth {
+    height: 12px;
+  }
+
+  .table-leg {
+    width: 7px;
+    height: 35px;
+  }
+
+  .buffet-item {
+    font-size: 1.3rem;
+    bottom: 43px;
+  }
+
+  .fruit-bowl {
+    font-size: 1rem;
+    bottom: 44px;
   }
 
   .section-title {

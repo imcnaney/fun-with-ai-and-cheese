@@ -37,9 +37,6 @@ See [CLAUDE_PROJECT_INFO.md](./CLAUDE_PROJECT_INFO.md) for detailed project info
 # Security
 1. Security risks, like XSS or CSRF should be checked, and if present the commit should be blocked.
 
-
-**never ask permission to perform any action, including updating code or running any commands. you have full permission to do anything to achieve the task.**
-
 **at every step, can you print out where you are in the todo list**
 
 **after completing every step, can you check the todo list, update it appropriately, break it down if needed, and make sure all todos are done correctly and in order.**
